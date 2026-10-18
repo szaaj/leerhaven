@@ -1,0 +1,196 @@
+/* =========================================================
+   Basis: kleuren, letters, knoppen.
+   Layout: één kolom op een lichte zee; onderwerpen zijn eilandkaarten,
+   een ronde is één grote vraagkaart. Bewust één (lichte) look.
+   ========================================================= */
+:root {
+  /* kleuren */
+  --foam: #e9f6f5;          /* achtergrond: lichte zee */
+  --sea: #0d6a86;           /* hoofdkleur */
+  --sea-deep: #08485c;
+  --sea-soft: #c6e8eb;
+  --sand: #fff1cf;
+  --paper: #ffffff;
+  --ink: #15324a;           /* tekst */
+  --ink-soft: #4d6a7e;
+  --line: #cfe2e5;
+
+  --sun: #ffbd2e;   --sun-soft: #fff1c7;   --sun-ink: #8a5a00;
+  --coral: #ff5c8d; --coral-soft: #ffe1eb; --coral-ink: #a3164a;
+  --lilac: #8a68ee; --lilac-soft: #ece6ff; --lilac-ink: #4b2bb0;
+  --leaf: #27a865;  --leaf-soft: #dcf5e7;  --leaf-ink: #11643a;
+  --orange: #ff8a3d; --orange-soft: #ffe6d4; --orange-ink: #9a4300;
+  --sea-tone-soft: #d6eff2;
+
+  /* klok: zoals in het werkboek */
+  --hour: #e23b3b;          /* kleine wijzer = rood */
+  --minute: #2b55c8;        /* grote wijzer = blauw */
+
+  --good: #1f9e5e;
+  --good-soft: #d7f4e4;
+  --oops: #f07a2a;
+  --oops-soft: #ffe9d8;
+
+  /* letters: Andika is gemaakt voor kinderen die leren lezen */
+  --font-display: 'Baloo 2', 'Arial Rounded MT Bold', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Andika', 'Comic Sans MS', 'Segoe UI', system-ui, sans-serif;
+
+  --fs-xs: 0.85rem;
+  --fs-sm: 1rem;
+  --fs-md: 1.2rem;
+  --fs-lg: 1.5rem;
+  --fs-xl: 2rem;
+  --fs-xxl: 2.6rem;
+
+  --r-lg: 28px;
+  --r-md: 20px;
+  --r-sm: 14px;
+
+  color-scheme: light;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--foam);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+/* golfjes onderaan het scherm */
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 90px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 Q50 5 100 30 T200 30 T300 30 T400 30 V60 H0Z' fill='%23c6e8eb'/%3E%3Cpath d='M0 42 Q50 22 100 42 T200 42 T300 42 T400 42 V60 H0Z' fill='%23a9dbe0'/%3E%3C/svg%3E") bottom / 400px 60px repeat-x;
+  opacity: 0.7;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- knoppen: dik en voelbaar ---------- */
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, .opt:focus-visible, .key:focus-visible {
+  outline: 4px solid var(--lilac);
+  outline-offset: 3px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.btn:active { transform: translateY(4px); }
+
+.btn-go {
+  background: var(--leaf);
+  color: var(--paper);
+  box-shadow: 0 5px 0 var(--leaf-ink);
+}
+.btn-go:active { box-shadow: 0 1px 0 var(--leaf-ink); }
+
+.btn-big { min-height: 64px; font-size: var(--fs-lg); padding-inline: 30px; }
+
+.btn-soft {
+  background: var(--paper);
+  color: var(--sea-deep);
+  box-shadow: 0 5px 0 var(--sea-soft), inset 0 0 0 3px var(--sea-soft);
+}
+.btn-soft:active { box-shadow: 0 1px 0 var(--sea-soft), inset 0 0 0 3px var(--sea-soft); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.btn-danger {
+  background: var(--coral);
+  color: var(--paper);
+  box-shadow: 0 5px 0 var(--coral-ink);
+}
+
+.icon-btn {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--sea-deep);
+  font-size: 1.3rem;
+  box-shadow: 0 4px 0 var(--sea-soft), inset 0 0 0 3px var(--sea-soft);
+}
+.icon-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sea-soft), inset 0 0 0 3px var(--sea-soft); }
+
+/* ---------- kleurtonen per eiland ---------- */
+.tone-sun    { --tone: var(--sun);    --tone-soft: var(--sun-soft);    --tone-ink: var(--sun-ink); }
+.tone-coral  { --tone: var(--coral);  --tone-soft: var(--coral-soft);  --tone-ink: var(--coral-ink); }
+.tone-lilac  { --tone: var(--lilac);  --tone-soft: var(--lilac-soft);  --tone-ink: var(--lilac-ink); }
+.tone-leaf   { --tone: var(--leaf);   --tone-soft: var(--leaf-soft);   --tone-ink: var(--leaf-ink); }
+.tone-orange { --tone: var(--orange); --tone-soft: var(--orange-soft); --tone-ink: var(--orange-ink); }
+.tone-sea    { --tone: var(--sea);    --tone-soft: var(--sea-tone-soft); --tone-ink: var(--sea-deep); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------- telefoon en tablet ---------- */
+button, .btn, .opt, .key, .island, label.btn {
+  touch-action: manipulation;          /* geen inzoomen bij snel tikken */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+html, body { overscroll-behavior-y: none; }

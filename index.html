@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rajae's Leerhaven</title>
+<meta name="description" content="Speels oefenen voor het derde leerjaar: klok, getallen, rekenen, breuken, vormen, kans en woordjes.">
+<meta name="theme-color" content="#0d6a86">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Leerhaven">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="app" class="app"></div>
+<noscript>Zet JavaScript aan om te kunnen oefenen.</noscript>
+
+<!-- kern -->
+<script src="js/core/Util.js"></script>
+<script src="js/core/Storage.js"></script>
+<script src="js/core/Sound.js"></script>
+<script src="js/core/Speech.js"></script>
+<script src="js/core/Confetti.js"></script>
+<script src="js/core/ProgressTransfer.js"></script>
+<!-- gegevens -->
+<script src="js/model/Profile.js"></script>
+<script src="js/model/StickerBook.js"></script>
+<script src="js/model/BadgeBook.js"></script>
+<!-- tekeningen -->
+<script src="js/draw/Draw.js"></script>
+<!-- onderwerpen (eilanden) -->
+<script src="js/topics/Topic.js"></script>
+<script src="js/topics/ClockTopic.js"></script>
+<script src="js/topics/NumbersTopic.js"></script>
+<script src="js/topics/SumsTopic.js"></script>
+<script src="js/topics/FractionsTopic.js"></script>
+<script src="js/topics/ShapesTopic.js"></script>
+<script src="js/topics/ChanceTopic.js"></script>
+<script src="js/topics/WordsTopic.js"></script>
+<!-- schermen -->
+<script src="js/ui/HomeScreen.js"></script>
+<script src="js/ui/RoundScreen.js"></script>
+<script src="js/ui/RewardScreen.js"></script>
+<script src="js/ui/AlbumScreen.js"></script>
+<script src="js/ui/App.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
