@@ -1,6 +1,6 @@
 /* Service worker: laat de Leerhaven ook zonder internet werken (na het eerste bezoek).
    Verhoog VERSION na elke wijziging, dan krijgt de telefoon de nieuwe versie. */
-const VERSION = 'leerhaven-v3';
+const VERSION = 'leerhaven-v4';
 const FILES = [
   "./",
   "index.html",

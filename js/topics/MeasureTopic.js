@@ -12,20 +12,32 @@ LH.MeasureTopic = class MeasureTopic extends LH.Topic {
       inhoud: { l: 100, dl: 10, cl: 1 },
       gewicht: { kg: 1000, g: 1 }
     };
-    // dingen uit de klas en thuis met een passende maat
+    // dingen uit de klas en thuis: [soort, vraag, getal, eenheid, prentje]
     this.things = [
-      ['lengte', 'De lengte van de tafel is 2', 'm'], ['lengte', 'De lengte van een vlieg is 1', 'cm'],
-      ['lengte', 'De lengte van een vliegtuig is 60', 'm'], ['lengte', 'De lengte van een pen is 15', 'cm'],
-      ['lengte', 'De lengte van een medicijndoosje is 1', 'dm'], ['lengte', 'De hoogte van de deur is 2', 'm'],
-      ['lengte', 'De lengte van een gom is 4', 'cm'], ['lengte', 'De lengte van de klas is 9', 'm'],
-      ['lengte', 'De lengte van een lat is 3', 'dm'], ['lengte', 'De breedte van een schrift is 2', 'dm'],
-      ['inhoud', 'In een emmer gaat 10', 'l'], ['inhoud', 'In een theeglas gaat 2', 'dl'],
-      ['inhoud', 'In een lepel gaat 1', 'cl'], ['inhoud', 'In een badkuip gaat 150', 'l'],
-      ['inhoud', 'In een brik chocomelk gaat 20', 'cl'], ['inhoud', 'In een kopje gaat 2', 'dl'],
-      ['gewicht', 'Een pak bloem weegt 1', 'kg'], ['gewicht', 'Een appel weegt 150', 'g'],
-      ['gewicht', 'Een zak aardappelen weegt 5', 'kg'], ['gewicht', 'Een brief weegt 20', 'g'],
-      ['gewicht', 'Een kind van 8 jaar weegt 25', 'kg'], ['gewicht', 'Een potlood weegt 5', 'g']
+      ['lengte', 'Hoe lang is de tafel?', 2, 'm', '🪑'], ['lengte', 'Hoe lang is een vlieg?', 1, 'cm', '🪰'],
+      ['lengte', 'Hoe lang is een vliegtuig?', 60, 'm', '✈️'], ['lengte', 'Hoe lang is een pen?', 15, 'cm', '🖊️'],
+      ['lengte', 'Hoe lang is een medicijndoosje?', 1, 'dm', '💊'], ['lengte', 'Hoe hoog is de deur?', 2, 'm', '🚪'],
+      ['lengte', 'Hoe lang is je duim?', 5, 'cm', '👍'], ['lengte', 'Hoe lang is de klas?', 9, 'm', '🏫'],
+      ['lengte', 'Hoe lang is een lat?', 3, 'dm', '📏'], ['lengte', 'Hoe breed is een schrift?', 2, 'dm', '📓'],
+      ['inhoud', 'Hoeveel water gaat in een emmer?', 10, 'l', '🪣'], ['inhoud', 'Hoeveel thee gaat in een theeglas?', 2, 'dl', '🍵'],
+      ['inhoud', 'Hoeveel siroop gaat in een lepel?', 1, 'cl', '🥄'], ['inhoud', 'Hoeveel water gaat in een badkuip?', 150, 'l', '🛁'],
+      ['inhoud', 'Hoeveel chocomelk zit in een brikje?', 20, 'cl', '🧃'], ['inhoud', 'Hoeveel melk gaat in een kopje?', 2, 'dl', '☕'],
+      ['gewicht', 'Hoeveel weegt een pak bloem?', 1, 'kg', '🌾'], ['gewicht', 'Hoeveel weegt een appel?', 150, 'g', '🍎'],
+      ['gewicht', 'Hoeveel weegt een zak aardappelen?', 5, 'kg', '🥔'], ['gewicht', 'Hoeveel weegt een brief?', 20, 'g', '✉️'],
+      ['gewicht', 'Hoeveel weegt een kind van 8 jaar?', 25, 'kg', '👧'], ['gewicht', 'Hoeveel weegt een potlood?', 5, 'g', '✏️']
     ];
+    // maatjes om mee te vergelijken (zoals in de klas: je pink, je hand, een grote stap)
+    this.refs = {
+      cm: ['🤏', 'zo breed als je pink'], dm: ['✋', 'zo breed als je hand'], m: ['👣', 'één grote stap'],
+      cl: ['🥄', 'een lepel'], dl: ['🥛', 'een klein glaasje'], l: ['🧴', 'een grote fles water'],
+      g: ['📎', 'een paperclip'], kg: ['🌾', 'een pak bloem']
+    };
+    const w = (one, many) => (n) => `${n} ${n === 1 ? one : many}`;
+    this.refWords = {
+      cm: w('pink', 'pinken'), dm: w('hand', 'handen'), m: w('grote stap', 'grote stappen'),
+      cl: w('lepel', 'lepels'), dl: w('glaasje', 'glaasjes'), l: w('grote fles', 'grote flessen'),
+      g: w('paperclip', 'paperclips'), kg: w('pak bloem', 'pakken bloem')
+    };
   }
 
   /** Een omzetting zoals "5 m = ? dm". Kiest altijd uitkomsten die mooi uitkomen. */
@@ -53,15 +65,19 @@ LH.MeasureTopic = class MeasureTopic extends LH.Topic {
 
     if (type === 'unit') {
       const pool = level === 1 ? this.things.filter((t) => t[0] === 'lengte') : this.things;
-      const [kind, text, unit] = U.pick(pool);
-      const units = Object.keys(this.kinds[kind]);
+      const [kind, question, n, unit, pic] = U.pick(pool);
+      const units = Object.keys(this.kinds[kind]).reverse();
+      const refs = units.map((u) => `<div class="ref"><span class="ref-pic" aria-hidden="true">${this.refs[u][0]}</span><b>1 ${u}</b><small>${this.refs[u][1]}</small></div>`).join('');
+      const think = units.map((u) => this.refWords[u](n)).join(', ').replace(/, ([^,]*)$/, ' of $1');
       return {
-        prompt: 'Welke maat past? Tik of typ de eenheid.',
-        speak: `${text} wat? Kies uit ${units.join(', ')}.`,
-        visual: `<p class="sentence">${LH.U.esc(text)} <span class="blank">…</span></p>`,
+        prompt: `${question} Kies de juiste maat.`,
+        speak: `${question} ${n} wat? Is het ${think}?`,
+        visual: `<div class="unit-q"><span class="unit-pic" aria-hidden="true">${pic}</span><span class="unit-num">${n} <span class="blank">…</span></span></div>
+          <div class="refs">${refs}</div>
+          <p class="hint-line">Denk na: is het ${LH.U.esc(think)}?</p>`,
         kind: 'text', tiles: units, tileMode: 'tokens', placeholder: units.join(' / '),
-        answer: unit, answerHtml: unit,
-        explain: `${text} ${unit}. ${{ m: '1 m is ongeveer een grote stap.', dm: '1 dm is ongeveer de breedte van je hand.', cm: '1 cm is ongeveer de breedte van je pink.', l: '1 l is een grote fles water.', dl: '1 dl is een klein glaasje.', cl: '1 cl is ongeveer een lepel.', kg: '1 kg is een pak bloem of suiker.', g: '1 g is heel licht, zoals een paperclip.' }[unit]}`
+        answer: unit, answerHtml: `${n} ${unit}`,
+        explain: `${question.replace('?', '')}: ${n} ${unit}. Dat is ongeveer ${this.refWords[unit](n)}.`
       };
     }
 
