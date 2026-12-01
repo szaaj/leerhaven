@@ -3,7 +3,7 @@ LH.ShapesTopic = class ShapesTopic extends LH.Topic {
   constructor() {
     super({
       id: 'vormen', name: 'Vormen', short: 'Vlakke figuren en ruimtefiguren',
-      icon: '🔷', tone: 'leaf', group: 'Wiskunde',
+      icon: '🔷', tone: 'leaf', group: 'Meten en meetkunde',
       badge: { icon: '🔷', name: 'Vormenvinder' }
     });
     // flat: vlakke figuur; poly: veelhoek; corners: aantal hoeken; name: naam die we vragen
@@ -32,7 +32,7 @@ LH.ShapesTopic = class ShapesTopic extends LH.Topic {
   makeQuestion(level) {
     const U = LH.U;
     const types = ['flat', 'name'];
-    if (level >= 2) types.push('poly', 'poly');
+    if (level >= 2) types.push('poly', 'poly', 'typename');
     if (level >= 3) types.push('corners', 'corners');
     const type = U.pick(types);
     const pic = (s) => `<div class="shape-wrap">${LH.Draw.shape(s.id)}</div>`;
@@ -77,6 +77,17 @@ LH.ShapesTopic = class ShapesTopic extends LH.Topic {
         options: opts.map((v) => ({ html: String(v), value: String(v) })),
         answer: String(s.corners), answerHtml: String(s.corners),
         explain: `Tel de hoekpunten één voor één: ${s.corners}. Een veelhoek heeft evenveel hoeken als zijden.`
+      };
+    }
+
+    if (type === 'typename') {
+      const s = U.pick(this.shapes.filter((x) => x.name));
+      const letters = U.shuffle(s.name.split(''));
+      return {
+        prompt: 'Hoe heet deze figuur? Schrijf het woord.',
+        visual: `${pic(s)}<div class="letter-count" aria-label="${s.name.length} letters">${s.name.split('').map(() => '<i></i>').join('')}</div>`,
+        kind: 'text', tiles: letters, answer: s.name, answerHtml: s.name,
+        explain: s.flat ? `Dit is een ${s.name}.` : `Dit is een ${s.name}: een ruimtefiguur.`
       };
     }
 

@@ -3,7 +3,7 @@ LH.FractionsTopic = class FractionsTopic extends LH.Topic {
   constructor() {
     super({
       id: 'breuken', name: 'Breuken', short: '1/2, 1/3, 1/4 … en hun veelvouden',
-      icon: '🍕', tone: 'lilac', group: 'Wiskunde',
+      icon: '🍕', tone: 'lilac', group: 'Getallenkennis',
       badge: { icon: '🍕', name: 'Pizzabakker' }
     });
   }
@@ -33,8 +33,8 @@ LH.FractionsTopic = class FractionsTopic extends LH.Topic {
   makeQuestion(level) {
     const U = LH.U;
     const D = LH.Draw;
-    const types = ['colored', 'which'];
-    if (level >= 2) types.push('of');
+    const types = ['colored', 'which', 'write'];
+    if (level >= 2) types.push('of', 'write');
     const type = U.pick(types);
     const key = (f) => `${f.k}/${f.n}`;
     const valid = (f) => f && f.k >= 1 && f.k < f.n && f.n >= 2 && f.n <= 10;
@@ -56,6 +56,21 @@ LH.FractionsTopic = class FractionsTopic extends LH.Topic {
     }
 
     const f = this.frac(level);
+
+    if (type === 'write') {
+      return {
+        prompt: 'Welk deel is gekleurd? Vul de breuk in.',
+        visual: `<div class="frac-wrap">${this.pic(f.k, f.n)}</div>
+          <div class="frac-fill"><span class="frac-fill-num">${LH.U.slot(1)}</span><span class="frac-fill-line"></span><span class="frac-fill-den">${LH.U.slot(0)}</span></div>`,
+        kind: 'steps',
+        steps: [
+          { answer: String(f.n), hint: 'Tel eerst alle delen. Dat komt onder de streep.' },
+          { answer: String(f.k), hint: 'Tel nu de gekleurde delen. Dat komt boven de streep.' }
+        ],
+        answerHtml: D.frac(f.k, f.n),
+        explain: `Alle delen: ${f.n} (onder de streep). Gekleurd: ${f.k} (boven de streep). Dus ${f.k}/${f.n}.`
+      };
+    }
     const opts = U.options(f, () => { const w = this.wrongFrac(f, level); return valid(w) ? w : null; }, 4, key);
 
     if (type === 'which') {

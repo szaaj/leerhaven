@@ -2,8 +2,8 @@
 LH.SumsTopic = class SumsTopic extends LH.Topic {
   constructor() {
     super({
-      id: 'rekenen', name: 'Rekenen tot 1000', short: 'Plus en min zonder brug',
-      icon: '➕', tone: 'coral', group: 'Wiskunde',
+      id: 'rekenen', name: 'Rekenen zonder brug', short: 'Plus en min tot 1000: H, T en E',
+      icon: '➕', tone: 'coral', group: 'Bewerkingen',
       badge: { icon: '🧮', name: 'Rekenkampioen' }
     });
   }

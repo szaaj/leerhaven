@@ -12,7 +12,10 @@
  *     prompt:  'Hoe laat is het?',        // tekst (mag een beetje HTML bevatten)
  *     speak:   'Hoe laat is het?',        // optioneel: wat er voorgelezen wordt
  *     visual:  '<svg>…</svg>',            // optioneel: prentje
- *     kind:    'choice' | 'number',       // knoppen of cijfertoetsen
+ *     kind:    'choice' | 'number' | 'text' | 'steps',
+ *              choice: knoppen · number: cijfertoetsen (optioneel unit: 'cm')
+ *              text: zelf typen (optioneel tiles: [...] lettertegels, tileMode: 'tokens', accept: [...], ignoreArticle)
+ *              steps: invulvakjes LH.U.slot(i) in prompt of visual, met steps: [{ answer, hint }]
  *     options: [{ html, value }],         // bij 'choice'
  *     layout:  'grid' | 'pics' | 'row',   // hoe de knoppen staan
  *     answer:  '7',                       // juiste waarde (als tekst vergeleken)
@@ -29,7 +32,7 @@ LH.Topic = class Topic {
     this.icon = icon;
     this.tone = tone || 'sea';
     this.badge = badge || { icon: icon, name: name + '-held' };
-    this.group = group || 'Wiskunde';
+    this.group = group || 'Getallenkennis';
   }
 
   // eslint-disable-next-line no-unused-vars

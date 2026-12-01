@@ -3,7 +3,7 @@ LH.ChanceTopic = class ChanceTopic extends LH.Topic {
   constructor() {
     super({
       id: 'kans', name: 'Kans', short: 'Zeker, kan of kan niet?',
-      icon: '🍬', tone: 'orange', group: 'Wiskunde',
+      icon: '🍬', tone: 'orange', group: 'Getallenkennis',
       badge: { icon: '🍀', name: 'Geluksvogel' }
     });
     this.colors = {

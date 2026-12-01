@@ -23,6 +23,10 @@ LH.HomeScreen = class HomeScreen {
       </button>`;
   }
 
+  groupIcon(name) {
+    return { Getallenkennis: '🔢', Bewerkingen: '➕', 'Meten en meetkunde': '📐', Nederlands: '📖' }[name] || '⭐';
+  }
+
   enter(root) {
     const app = this.app;
     const p = app.profile;
@@ -40,7 +44,7 @@ LH.HomeScreen = class HomeScreen {
         : '';
       groups += `
         <section class="group">
-          <h2 class="group-title">${LH.U.esc(name)}</h2>
+          <h2 class="group-title"><span class="group-icon" aria-hidden="true">${this.groupIcon(name)}</span>${LH.U.esc(name)}</h2>
           <div class="islands">${topics.map((t) => this.island(t)).join('')}${soon}</div>
         </section>`;
     }
@@ -52,7 +56,7 @@ LH.HomeScreen = class HomeScreen {
             <div class="hello">
               <p class="eyebrow">Rajae's Leerhaven</p>
               <h1>Hoi ${LH.U.esc(p.name)}!</h1>
-              <p class="sub">Kies een eiland. Elke ronde duurt maar 5 vragen.</p>
+              <p class="sub">Kies een eiland. Elke ronde duurt maar 5 vragen. Bij ✏️ vul je zelf in: dat geeft een extra ster!</p>
             </div>
             <div class="rank-card">
               <div class="rank-top">

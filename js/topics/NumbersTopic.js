@@ -3,7 +3,7 @@ LH.NumbersTopic = class NumbersTopic extends LH.Topic {
   constructor() {
     super({
       id: 'getallen', name: 'Getallen tot 1000', short: 'H, T en E en het honderdveld',
-      icon: '🔢', tone: 'sea', group: 'Wiskunde',
+      icon: '🔢', tone: 'sea', group: 'Getallenkennis',
       badge: { icon: '🔍', name: 'Getallenspeurder' }
     });
   }

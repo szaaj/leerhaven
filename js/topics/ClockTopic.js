@@ -3,7 +3,7 @@ LH.ClockTopic = class ClockTopic extends LH.Topic {
   constructor() {
     super({
       id: 'klok', name: 'Klokkijken', short: 'Uur, half, kwart en 5 minuten',
-      icon: '⏰', tone: 'sun', group: 'Wiskunde',
+      icon: '⏰', tone: 'sun', group: 'Meten en meetkunde',
       badge: { icon: '⏰', name: 'Klokkenkoningin' }
     });
   }
@@ -55,7 +55,7 @@ LH.ClockTopic = class ClockTopic extends LH.Topic {
   }
 
   makeQuestion(level) {
-    const types = level === 1 ? ['read', 'read', 'pick'] : ['read', 'pick', 'digital'];
+    const types = level === 1 ? ['read', 'read', 'pick', 'write'] : ['read', 'pick', 'digital', 'write', 'write'];
     const type = LH.U.pick(types);
     const key = (t) => `${t.h}:${t.m}`;
 
@@ -70,6 +70,28 @@ LH.ClockTopic = class ClockTopic extends LH.Topic {
         answer: key(t),
         answerHtml: LH.Draw.clock(t.h, t.m, { small: true, minutes: false }),
         explain: this.explain(t)
+      };
+    }
+
+    if (type === 'write') {
+      // zelf de digitale tijd invullen: uren en minuten
+      const t = this.time(level, 11);
+      const pm = level > 1 && Math.random() < 0.5;
+      const hh = pm ? t.h + 12 : t.h;
+      const when = pm ? 'na de middag' : 'voor de middag';
+      return {
+        prompt: `Het is <b>${when}</b>. Schrijf de tijd zoals op een digitale klok.`,
+        speak: `Het is ${when}. Schrijf de tijd zoals op een digitale klok.`,
+        visual: `<div class="clock-wrap">${LH.Draw.clock(t.h, t.m)}
+          <span class="daypart ${pm ? 'pm' : 'am'}">${pm ? '☀️ na de middag' : '🌅 voor de middag'}</span>
+          <span class="digital digital-fill">${LH.U.slot(0, 'slot-dig')}<b>:</b>${LH.U.slot(1, 'slot-dig')}</span></div>`,
+        kind: 'steps',
+        steps: [
+          { answer: String(hh), hint: pm ? `De kleine wijzer staat bij ${t.h}. Na de middag tel je er 12 bij.` : 'Kijk naar de kleine rode wijzer: welk uur?' },
+          { answer: String(t.m), hint: 'Kijk naar de grote blauwe wijzer: hoeveel minuten?' }
+        ],
+        answerHtml: `<span class="digital">${LH.U.pad2(hh)}:${LH.U.pad2(t.m)}</span>`,
+        explain: `Het is ${ClockTopic.words(t.h, t.m)}${pm ? ' na de middag' : ''}. Digitaal: ${LH.U.pad2(hh)}:${LH.U.pad2(t.m)}.`
       };
     }
 

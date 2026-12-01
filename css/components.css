@@ -380,3 +380,4 @@
   word-break: break-all;
 }
 .code-area:focus { outline: 3px solid var(--lilac); outline-offset: 1px; }
+.isle-name { overflow-wrap: anywhere; hyphens: auto; }

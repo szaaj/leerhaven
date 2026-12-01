@@ -1,6 +1,6 @@
 /* Service worker: laat de Leerhaven ook zonder internet werken (na het eerste bezoek).
    Verhoog VERSION na elke wijziging, dan krijgt de telefoon de nieuwe versie. */
-const VERSION = 'leerhaven-v2';
+const VERSION = 'leerhaven-v3';
 const FILES = [
   "./",
   "index.html",
@@ -16,16 +16,27 @@ const FILES = [
   "js/model/BadgeBook.js",
   "js/model/Profile.js",
   "js/model/StickerBook.js",
+  "js/draw/Blocks.js",
+  "js/draw/Charts.js",
   "js/draw/Draw.js",
+  "js/draw/Money.js",
   "js/ui/AlbumScreen.js",
   "js/ui/App.js",
   "js/ui/HomeScreen.js",
   "js/ui/RewardScreen.js",
   "js/ui/RoundScreen.js",
+  "js/topics/BlocksTopic.js",
+  "js/topics/BridgeTopic.js",
   "js/topics/ChanceTopic.js",
+  "js/topics/ChartsTopic.js",
   "js/topics/ClockTopic.js",
+  "js/topics/ColumnTopic.js",
   "js/topics/FractionsTopic.js",
+  "js/topics/MeasureTopic.js",
+  "js/topics/MoneyTopic.js",
   "js/topics/NumbersTopic.js",
+  "js/topics/RoundingTopic.js",
+  "js/topics/SeriesTopic.js",
   "js/topics/ShapesTopic.js",
   "js/topics/SumsTopic.js",
   "js/topics/Topic.js",

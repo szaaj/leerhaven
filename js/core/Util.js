@@ -49,5 +49,42 @@ LH.U = {
   },
   reducedMotion() {
     try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  },
+
+  /** Een invulvakje voor vragen met tussenstappen (kind: 'steps'). */
+  slot(i, extra = '') {
+    return `<span class="slot ${extra}" data-slot="${i}" aria-label="invulvakje ${i + 1}"></span>`;
+  },
+
+  /** Tekst gelijk maken om te vergelijken: kleine letters, geen accenten, geen leestekens. */
+  norm(s, dropArticle = false) {
+    let t = String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    t = t.replace(/[.,!?;:"'’]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (dropArticle) t = t.replace(/^(de|het|een|'t) /, '');
+    return t;
+  },
+
+  /** Aantal letters dat verschilt (Levenshtein), om "bijna juist" te herkennen. */
+  distance(a, b) {
+    const m = a.length, n = b.length;
+    const d = Array.from({ length: m + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) {
+      for (let j = 1; j <= n; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+    }
+    return d[m][n];
+  },
+
+  /** Haalt dubbele punten weg na een afkorting zoals "c." aan het einde van een zin. */
+  tidy(s) { return String(s || '').replace(/c\.(<\/b>)?\s?\./g, 'c.$1').replace(/\.\./g, '.'); },
+
+  /** Bedrag als "€ 2 en 35 c." zoals in Kadet. cents = totaal in cent. */
+  euro(cents) {
+    const e = Math.floor(cents / 100), c = cents % 100;
+    if (!c) return `€ ${e}`;
+    if (!e) return `${c} c.`;
+    return `€ ${e} en ${c} c.`;
   }
 };

@@ -9,12 +9,15 @@ LH.BadgeBook = class BadgeBook {
       { id: 'diamant', icon: '💎', name: 'Diamant', goal: 'Een ronde zonder fout', check: p((pr) => pr.data.perfectRounds >= 1) },
       { id: 'parelketting', icon: '📿', name: 'Parelketting', goal: '10 rondes zonder fout', check: p((pr) => pr.data.perfectRounds >= 10) },
       { id: 'bliksem', icon: '⚡', name: 'Bliksemsnel', goal: '10 bliksem-antwoorden', check: p((pr) => pr.data.lightning >= 10) },
-      { id: 'ontdekker', icon: '🧭', name: 'Ontdekkingsreiziger', goal: 'Bezoek elk eiland', check: p((pr) => registry.all().every((t) => pr.topic(t.id).rounds >= 1)) },
+      { id: 'ontdekker', icon: '🧭', name: 'Ontdekkingsreiziger', goal: 'Speel op elk eiland een ronde', check: p((pr) => registry.all().every((t) => pr.topic(t.id).rounds >= 1)) },
       { id: 'verrassing', icon: '🎲', name: 'Avonturier', goal: '3 verrassingsrondes', check: p((pr) => pr.data.mixRounds >= 3) },
       { id: 'doorzetter', icon: '🌱', name: 'Doorzetter', goal: '3 dagen op rij oefenen', check: p((pr) => pr.data.streak.best >= 3) },
       { id: 'weekheld', icon: '🏆', name: 'Weekheld', goal: '7 dagen op rij oefenen', check: p((pr) => pr.data.streak.best >= 7) },
       { id: 'verzamelaar', icon: '🦄', name: 'Verzamelaar', goal: '12 verschillende stickers', check: p((pr) => pr.stickerCount() >= 12) },
       { id: 'album-vol', icon: '🌈', name: 'Album vol', goal: 'Alle stickers verzameld', check: p((pr) => pr.stickerCount() >= stickerBook.list.length) },
+      { id: 'potlood', icon: '✏️', name: 'Invulster', goal: '25 antwoorden zelf ingevuld', check: p((pr) => (pr.data.filled || 0) >= 25) },
+      { id: 'invulkoningin', icon: '🖍️', name: 'Invulkoningin', goal: '100 antwoorden zelf ingevuld', check: p((pr) => (pr.data.filled || 0) >= 100) },
+      { id: 'schrijver', icon: '📝', name: 'Schrijfster', goal: '10 woorden zelf geschreven', check: p((pr) => (pr.data.typedWords || 0) >= 10) },
       { id: 'honderd', icon: '⭐', name: '100 sterren', goal: 'Verdien 100 sterren', check: p((pr) => pr.data.stars >= 100) },
       { id: 'kapitein', icon: '🧢', name: 'Kapitein', goal: 'Word Kapitein', check: p((pr) => pr.levelInfo().index >= 3) }
     ];

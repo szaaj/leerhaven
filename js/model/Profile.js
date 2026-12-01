@@ -25,6 +25,8 @@ LH.Profile = class Profile {
       bestCombo: 0,
       lightning: 0,
       mixRounds: 0,
+      filled: 0,
+      typedWords: 0,
       topics: {},
       stickers: {},
       badges: [],
